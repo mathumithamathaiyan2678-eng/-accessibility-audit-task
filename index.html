@@ -2,80 +2,219 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accessibility Audit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible Enterprise Dashboard</title>
 
   <style>
+    * { box-sizing: border-box; }
+
     body {
+      margin: 0;
       font-family: Arial, sans-serif;
       line-height: 1.6;
-      max-width: 700px;
-      margin: 30px auto;
-      padding: 20px;
-      color: #222;
+      color: #172033;
+      background: #f4f6fa;
     }
 
-    a {
-      color: #005fcc;
+    a { color: #174ea6; }
+
+    a:focus, button:focus, input:focus, select:focus {
+      outline: 3px solid #f4b400;
+      outline-offset: 2px;
     }
 
-    a:focus,
-    button:focus {
-      outline: 3px solid orange;
-      outline-offset: 3px;
+    header, footer {
+      padding: 1rem;
+      color: white;
+      background: #172b4d;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 75vh;
+    }
+
+    aside {
+      padding: 1rem;
+      background: #e8edf5;
+    }
+
+    aside a {
+      display: block;
+      padding: .5rem;
+    }
+
+    main { padding: 1.5rem; }
+
+    section, article {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: white;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: .75rem;
+      border: 1px solid #ccd3df;
+      text-align: left;
+    }
+
+    th { background: #e8edf5; }
+
+    label { display: block; margin-top: .75rem; }
+
+    input, select, button {
+      padding: .6rem;
+      margin-top: .25rem;
+      font: inherit;
     }
 
     button {
-      padding: 12px 20px;
-      font-size: 16px;
       cursor: pointer;
+      color: white;
+      background: #174ea6;
+      border: 0;
+      border-radius: 4px;
+    }
+
+    dialog {
+      max-width: 420px;
+      border: 2px solid #172b4d;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    dialog::backdrop { background: rgb(0 0 0 / 50%); }
+
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body>
   <header>
-    <h1>Web Accessibility</h1>
-    <p>Making websites accessible to everyone.</p>
+    <h1>Enterprise Dashboard</h1>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a> |
+      <a href="#reports">Reports</a> |
+      <a href="#settings">Settings</a>
+    </nav>
   </header>
 
-  <main>
-    <section>
-      <h2>What is Accessibility?</h2>
-      <p>
-        Web accessibility helps people with disabilities
-        use websites and digital tools.
-      </p>
-    </section>
+  <div class="layout">
+    <aside aria-label="Sidebar">
+      <h2>Quick Links</h2>
+      <nav aria-label="Sidebar navigation">
+        <a href="#dashboard">Overview</a>
+        <a href="#reports">Data Reports</a>
+        <a href="#settings">Account Settings</a>
+      </nav>
+    </aside>
 
-    <section>
-      <h2>Accessibility Checklist</h2>
-      <ul>
-        <li>Use clear headings.</li>
-        <li>Provide meaningful links.</li>
-        <li>Support keyboard navigation.</li>
-        <li>Use readable text and colors.</li>
-      </ul>
-    </section>
+    <main id="main-content">
+      <section id="dashboard">
+        <h2>Dashboard Overview</h2>
+        <article>
+          <h3>Welcome</h3>
+          <p>This dashboard provides an accessible view of business information.</p>
+        </article>
+      </section>
 
-    <section>
-      <h2>Learn More</h2>
-      <p>
-        Visit the
-        <a href="https://www.w3.org/WAI/">
-          W3C Web Accessibility Initiative
-        </a>
-        to learn more.
-      </p>
+      <section id="reports">
+        <h2>Data Reports</h2>
+        <table>
+          <caption>Monthly project status</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Website</th>
+              <td>Team A</td>
+              <td>In progress</td>
+            </tr>
+            <tr>
+              <th scope="row">Dashboard</th>
+              <td>Team B</td>
+              <td>Completed</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-      <button type="button" onclick="alert('Accessibility matters!')">
-        Click Me
-      </button>
-    </section>
-  </main>
+      <section id="settings">
+        <h2>Account Settings</h2>
+        <form id="settings-form">
+          <fieldset>
+            <legend>Update your details</legend>
+
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="full-name"
+                   type="text" autocomplete="name" required>
+
+            <label for="email">Email address</label>
+            <input id="email" name="email"
+                   type="email" autocomplete="email" required>
+
+            <label for="department">Department</label>
+            <select id="department" name="department" required>
+              <option value="">Choose a department</option>
+              <option value="engineering">Engineering</option>
+              <option value="finance">Finance</option>
+              <option value="design">Design</option>
+            </select>
+
+            <button type="submit">Save details</button>
+          </fieldset>
+        </form>
+        <p id="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="dialog-heading">
+        <h2 id="dialog-heading">Confirmation Dialog</h2>
+        <button type="button" id="open-dialog">Open dialog</button>
+
+        <dialog id="confirmation-dialog"
+                aria-labelledby="dialog-title">
+          <h2 id="dialog-title">Confirmation</h2>
+          <p>This is an accessible modal dialog.</p>
+          <button type="button" id="close-dialog">Close dialog</button>
+        </dialog>
+      </section>
+    </main>
+  </div>
 
   <footer>
-    <p>Created for an accessibility audit project.</p>
+    <p>Accessible Dashboard Demo</p>
   </footer>
+
+  <script>
+    const dialog = document.getElementById("confirmation-dialog");
+
+    document.getElementById("open-dialog").addEventListener("click", () => {
+      dialog.showModal();
+    });
+
+    document.getElementById("close-dialog").addEventListener("click", () => {
+      dialog.close();
+    });
+
+    document.getElementById("settings-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("form-message").textContent =
+        "Details saved successfully.";
+    });
+  </script>
 </body>
 </html>
