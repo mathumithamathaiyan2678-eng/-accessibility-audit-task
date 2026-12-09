@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Audit</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+      color: #222;
+    }
+
+    a {
+      color: #005fcc;
+    }
+
+    a:focus,
+    button:focus {
+      outline: 3px solid orange;
+      outline-offset: 3px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Web Accessibility</h1>
+    <p>Making websites accessible to everyone.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>What is Accessibility?</h2>
+      <p>
+        Web accessibility helps people with disabilities
+        use websites and digital tools.
+      </p>
+    </section>
+
+    <section>
+      <h2>Accessibility Checklist</h2>
+      <ul>
+        <li>Use clear headings.</li>
+        <li>Provide meaningful links.</li>
+        <li>Support keyboard navigation.</li>
+        <li>Use readable text and colors.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Learn More</h2>
+      <p>
+        Visit the
+        <a href="https://www.w3.org/WAI/">
+          W3C Web Accessibility Initiative
+        </a>
+        to learn more.
+      </p>
+
+      <button type="button" onclick="alert('Accessibility matters!')">
+        Click Me
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created for an accessibility audit project.</p>
+  </footer>
+</body>
+</html>
